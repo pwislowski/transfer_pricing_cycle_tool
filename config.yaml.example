@@ -1,0 +1,18 @@
+price_list_config:
+  sheet_name: "sheet"
+  filter_on_column: "filter"
+  filter_on_exclude_col: false
+  filter_on_condition: true
+
+zvaz_config:
+  sheet_name: "sheet_zvaz"
+  team_members:
+    - "pwislowski" # case-sensitive
+
+forex_config:
+  sheet_name: "sheet_forex"
+  default_currencies:
+    - company_code: ab01 # pattern required [a-z][a-z][0-9][0-9]
+      ticker: usd
+    - company_code: AB02
+      ticker: EUR

@@ -1,0 +1,37 @@
+[project]
+authors = [{ name = "Piotr Wislowski", email = "pwislowski@gmail.com" }]
+requires-python = "<4.0,>=3.12"
+dependencies = [
+    "argparse<2.0.0,>=1.4.0",
+    "pandas<3.0.0,>=2.2.3",
+    "inquirer<4.0.0,>=3.4.0",
+    "pyxlsb>=1.0.10",
+    "textual>=2.1.2",
+    "pydantic-settings[yaml]>=2.12.0",
+    "pydantic>=2.12.5",
+    "structlog>=25.5.0",
+    "openpyxl>=3.1.5",
+]
+name = "transfer_pricing_cycle_tool"
+version = "1.0.0"
+description = "Operations improvement tool"
+readme = "README.md"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.408",
+    "pytest>=9.0.2",
+    "ruff>=0.14.14",
+    "pre-commit>=4.5.0",
+]
+
+[project.scripts]
+pricing_cycle_tool = "transfer_pricing_cycle_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["transfer_pricing_cycle_tool*"]
+
+[tool.pytest.ini_options]
+pythonpath = [ "." ]
+testpaths = ["tests"]
